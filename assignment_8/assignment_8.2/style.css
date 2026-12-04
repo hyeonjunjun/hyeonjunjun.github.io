@@ -144,7 +144,7 @@ nav a {
     text-decoration: none;
 }
 
-/* grey box stands in until real thumbnails exist */
+/* grey box stands in until real thumbnails */
 .project .thumb {
     aspect-ratio: 4 / 3;
     background-color: var(--color-line);
