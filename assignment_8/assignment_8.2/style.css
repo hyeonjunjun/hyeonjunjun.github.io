@@ -1,111 +1,78 @@
-:root {
-    --color-bg: #fafaf7;
-    --color-text: #1a1a1a;
-    --color-muted: #6b6b6b;
-    --color-accent: #2f5bff;
-    --color-line: #e2e2dc;
-
-    --font-body: Helvetica, Arial, sans-serif;
-    --font-mono: "Courier New", Courier, monospace;
-
-    --space-s: 8px;
-    --space-m: 16px;
-    --space-l: 32px;
-    --space-xl: 64px;
-
-    --max-width: 960px;
-}
-
-
-/* ---------- 2. Reset ---------- */
+/* ---------- Basics ---------- */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-img,
-video {
-    display: block;
-    max-width: 100%;
-    height: auto;
-}
-
-
-/* ---------- 3. Page ---------- */
 body {
-    background-color: var(--color-bg);
-    color: var(--color-text);
-    font-family: var(--font-body);
+    background-color: #fafaf7;
+    color: #1a1a1a;
+    font-family: Helvetica, Arial, sans-serif;
     font-size: 16px;
     line-height: 1.6;
 }
 
-/* centers content and keeps a 16px gutter on phones */
+img,
+video {
+    display: block;
+    max-width: 100%;
+}
+
+/* keeps everything centered */
 .container {
-    max-width: var(--max-width);
+    max-width: 960px;
     margin: 0 auto;
-    padding: 0 var(--space-m);
+    padding: 0 16px;
 }
 
 
-/* ---------- 4. Typography ---------- */
+/* ---------- Text ---------- */
 h1 {
     font-size: 48px;
     line-height: 1.1;
-    letter-spacing: -0.02em;
-    margin-bottom: var(--space-m);
+    margin-bottom: 16px;
 }
 
 h2 {
     font-size: 24px;
-    margin-top: var(--space-l);
-    margin-bottom: var(--space-s);
+    margin-top: 32px;
+    margin-bottom: 8px;
+}
+
+h3 {
+    font-size: 18px;
 }
 
 p {
-    margin-bottom: var(--space-m);
-    max-width: 65ch;
-    /* comfortable reading line length */
+    margin-bottom: 16px;
 }
 
 .muted {
-    color: var(--color-muted);
+    color: gray;
 }
 
 .label {
-    font-family: var(--font-mono);
     font-size: 12px;
     text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--color-muted);
+    color: gray;
 }
 
 
-/* ---------- 5. Links ---------- */
+/* ---------- Links ---------- */
 a {
-    color: var(--color-text);
-    text-decoration: underline;
-    text-underline-offset: 3px;
+    color: #1a1a1a;
 }
 
 a:hover {
-    color: var(--color-accent);
+    color: blue;
 }
 
 
-/* ---------- 6. Header + navigation ---------- */
+/* ---------- Header ---------- */
 header {
-    padding: var(--space-l) 0;
-    border-bottom: 1px solid var(--color-line);
-}
-
-header .container {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: var(--space-m);
+    padding: 32px 0;
+    border-bottom: 1px solid lightgray;
 }
 
 .logo {
@@ -115,8 +82,12 @@ header .container {
 
 nav ul {
     list-style: none;
-    display: flex;
-    gap: var(--space-m);
+    float: right;
+}
+
+nav li {
+    display: inline;
+    margin-left: 16px;
 }
 
 nav a {
@@ -124,75 +95,59 @@ nav a {
 }
 
 
-/* ---------- 7. Intro / hero ---------- */
+/* ---------- Intro ---------- */
 .intro {
-    padding: var(--space-xl) 0;
+    padding: 64px 0;
 }
 
 
-/* ---------- 8. Project grid ---------- */
+/* ---------- Project list (home page) ---------- */
 .projects {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: var(--space-l);
     list-style: none;
-    padding-bottom: var(--space-xl);
+    padding-bottom: 64px;
+}
+
+.project {
+    display: inline-block;
+    width: 280px;
+    margin: 0 16px 32px 0;
+    vertical-align: top;
 }
 
 .project a {
-    display: block;
     text-decoration: none;
 }
 
-/* grey box stands in until real thumbnails */
-.project .thumb {
-    aspect-ratio: 4 / 3;
-    background-color: var(--color-line);
-    margin-bottom: var(--space-s);
-    object-fit: cover;
-    width: 100%;
-}
-
-.project h3 {
-    font-size: 18px;
-}
-
-.project:hover h3 {
-    color: var(--color-accent);
+/* grey box until real pictures are added */
+.thumb {
+    height: 200px;
+    background-color: lightgray;
+    margin-bottom: 8px;
 }
 
 
-/* ---------- 9. Project detail pages ---------- */
+/* ---------- Project pages ---------- */
 .project-page img,
 .project-page video {
     width: 100%;
-    margin: var(--space-m) 0 var(--space-l);
+    margin: 16px 0 32px;
 }
 
 .pager {
-    display: flex;
-    justify-content: space-between;
-    padding: var(--space-l) 0;
-    border-top: 1px solid var(--color-line);
+    text-align: center;
+    padding: 32px 0;
+    border-top: 1px solid lightgray;
+}
+
+.pager a {
+    margin: 0 16px;
 }
 
 
-/* ---------- 10. Footer ---------- */
+/* ---------- Footer ---------- */
 footer {
-    padding: var(--space-l) 0;
-    border-top: 1px solid var(--color-line);
-    color: var(--color-muted);
+    padding: 32px 0;
+    border-top: 1px solid lightgray;
+    color: gray;
     font-size: 14px;
-}
-
-
-/* ---------- 11. Small screens ---------- */
-@media (max-width: 600px) {
-    h1 {
-        font-size: 36px;
-    }
-
-    .intro {
-        padding: var(--space-l) 0;
-    }
 }
