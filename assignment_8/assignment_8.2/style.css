@@ -1,3 +1,7 @@
+/* ---------- Font ---------- */
+@import url("https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap");
+
+
 /* ---------- Basics ---------- */
 * {
     margin: 0;
@@ -6,10 +10,10 @@
 }
 
 body {
-    background-color: #fafaf7;
-    color: #1a1a1a;
-    font-family: Helvetica, Arial, sans-serif;
-    font-size: 16px;
+    background-color: #efefef;
+    color: #1b1b1b;
+    font-family: "Figtree", Helvetica, Arial, sans-serif;
+    font-size: 15px;
     line-height: 1.6;
 }
 
@@ -19,135 +23,313 @@ video {
     max-width: 100%;
 }
 
-/* keeps everything centered */
+/* keeps everything lined up */
 .container {
-    max-width: 960px;
+    max-width: 1200px;
     margin: 0 auto;
-    padding: 0 16px;
+    padding: 0 24px;
 }
 
 
 /* ---------- Text ---------- */
 h1 {
-    font-size: 48px;
-    line-height: 1.1;
-    margin-bottom: 16px;
+    font-size: 112px;
+    font-weight: 500;
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+    text-transform: lowercase;
+    margin-bottom: 32px;
 }
 
 h2 {
-    font-size: 24px;
-    margin-top: 32px;
-    margin-bottom: 8px;
-}
-
-h3 {
-    font-size: 18px;
+    font-size: 13px;
+    font-weight: 500;
+    margin-top: 64px;
+    margin-bottom: 16px;
+    padding-top: 12px;
+    border-top: 1px solid #cfcfcf;
 }
 
 p {
     margin-bottom: 16px;
+    max-width: 600px;
 }
 
 .muted {
-    color: gray;
+    color: #8a8a8a;
 }
 
 .label {
     font-size: 12px;
-    text-transform: uppercase;
-    color: gray;
+    text-transform: lowercase;
+    letter-spacing: 0.04em;
+    color: #8a8a8a;
 }
 
 
 /* ---------- Links ---------- */
 a {
-    color: #1a1a1a;
+    color: #1b1b1b;
+    text-decoration: none;
+    transition: opacity 0.3s ease;
 }
 
 a:hover {
-    color: blue;
+    opacity: 0.5;
 }
 
 
 /* ---------- Header ---------- */
 header {
-    padding: 32px 0;
-    border-bottom: 1px solid lightgray;
+    position: sticky;
+    top: 0;
+    padding: 20px 0;
+    background-color: #efefef;
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
 }
 
 .logo {
-    font-weight: bold;
-    text-decoration: none;
+    font-weight: 600;
 }
 
 nav ul {
     list-style: none;
-    float: right;
-}
-
-nav li {
-    display: inline;
-    margin-left: 16px;
+    display: flex;
+    gap: 20px;
 }
 
 nav a {
-    text-decoration: none;
+    font-size: 13px;
 }
 
 
 /* ---------- Intro ---------- */
 .intro {
-    padding: 64px 0;
+    padding: 160px 0 64px;
+}
+
+.intro .label {
+    margin-bottom: 24px;
 }
 
 
-/* ---------- Project list (home page) ---------- */
-.projects {
+/* ---------- Work list (home page) ---------- */
+.index {
+    padding-bottom: 120px;
+}
+
+/* each row: id | title | field */
+.index-head,
+.works a {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+}
+
+.index-head {
+    font-size: 12px;
+    color: #8a8a8a;
+    padding-bottom: 8px;
+}
+
+.works {
     list-style: none;
-    padding-bottom: 64px;
+    border-bottom: 1px solid #cfcfcf;
 }
 
-.project {
-    display: inline-block;
-    width: 280px;
-    margin: 0 16px 32px 0;
-    vertical-align: top;
+.works li {
+    border-top: 1px solid #cfcfcf;
 }
 
-.project a {
-    text-decoration: none;
+.works a {
+    padding: 18px 0;
+    transition: all 0.5s ease;
 }
 
-/* grey box until real pictures are added */
-.thumb {
-    height: 200px;
-    background-color: lightgray;
-    margin-bottom: 8px;
+/* the id column is always 96px wide, the title takes the rest */
+.index-head span:first-child,
+.works .id {
+    width: 96px;
+}
+
+.index-head span:nth-child(2),
+.works .title {
+    flex-grow: 1;
+}
+
+.works .id,
+.works .field {
+    font-family: monospace;
+    font-size: 12px;
+    color: #8a8a8a;
+}
+
+.works .title {
+    font-size: 36px;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    text-transform: lowercase;
+}
+
+/* row turns black and slides over on hover */
+.works a:hover {
+    opacity: 1;
+    background-color: #1b1b1b;
+    color: #efefef;
+    padding-left: 16px;
+    padding-right: 16px;
+}
+
+.works a:hover .id,
+.works a:hover .field {
+    color: #efefef;
 }
 
 
 /* ---------- Project pages ---------- */
+.project-page {
+    padding-bottom: 64px;
+}
+
 .project-page img,
 .project-page video {
     width: 100%;
     margin: 16px 0 32px;
 }
 
-.pager {
-    text-align: center;
-    padding: 32px 0;
-    border-top: 1px solid lightgray;
+/* the box the p5 canvas goes into */
+#sketch {
+    background-color: #e2e2e2;
+    padding: 24px;
+    margin: 16px 0 8px;
 }
 
-.pager a {
-    margin: 0 16px;
+/* shrink big sketches to fit the box (p5 sets the canvas size, so !important) */
+#sketch canvas {
+    display: block;
+    margin: 0 auto;
+    max-width: 100%;
+    max-height: 75vh;
+    width: auto !important;
+    height: auto !important;
+}
+
+/* random page: black page + black navbar, screen fills the rest */
+/* the page is exactly the window's height: navbar on top, screen fills the rest */
+body.dark {
+    background-color: #000000;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; /* never scroll */
+}
+
+body.dark main {
+    flex-grow: 1;
+    min-height: 0;
+}
+
+#screen {
+    height: 100%;
+    overflow: hidden;
+}
+
+body.dark header {
+    background-color: #000000;
+}
+
+body.dark header a {
+    color: #efefef;
+}
+
+#screen canvas {
+    display: block;
+}
+
+/* play / pause button, styled like the label text */
+#toggle {
+    font-family: inherit;
+    font-size: inherit;
+    color: #1b1b1b;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+#toggle:hover {
+    opacity: 0.5;
+}
+
+.pager {
+    display: flex;
+    justify-content: space-between;
+    padding: 24px 0;
+    margin-top: 64px;
+    border-top: 1px solid #cfcfcf;
+    font-size: 13px;
 }
 
 
 /* ---------- Footer ---------- */
 footer {
-    padding: 32px 0;
-    border-top: 1px solid lightgray;
-    color: gray;
-    font-size: 14px;
+    padding: 24px 0 32px;
+    border-top: 1px solid #cfcfcf;
+    color: #8a8a8a;
+    font-size: 12px;
+}
+
+footer p {
+    margin: 0;
+}
+
+
+/* ---------- Page-load animation ---------- */
+@keyframes fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+main {
+    animation: fade-up 1s ease;
+}
+
+
+/* ---------- Small screens ---------- */
+@media (max-width: 600px) {
+    .container {
+        padding: 0 16px;
+    }
+
+    h1 {
+        font-size: 48px;
+    }
+
+    .intro {
+        padding-top: 96px;
+    }
+
+    nav ul {
+        gap: 12px;
+    }
+
+    .works .title {
+        font-size: 22px;
+    }
+
+    .index-head span:first-child,
+    .works .id {
+        width: 48px;
+    }
 }
